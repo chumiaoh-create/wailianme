@@ -1,0 +1,19 @@
+name: PR Scenario Check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  check:
+    name: scenario-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decide check result
+        run: |
+          if [ "${{ github.head_ref }}" = "scenario-1-check-fail" ]; then
+            echo "Scenario 1: expected check failure"
+            exit 1
+          fi
+          echo "Expected check pass"
+          exit 0
