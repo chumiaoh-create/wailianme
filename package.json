@@ -1,0 +1,10 @@
+{
+  "name": "wailianme",
+  "version": "1.0.0",
+  "description": "wailianme test project",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT"
+}
